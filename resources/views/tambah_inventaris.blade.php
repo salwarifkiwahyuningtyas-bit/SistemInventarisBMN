@@ -25,7 +25,7 @@
 
         <div class="card-body">
 
-            <form action="/inventaris" method="POST">
+            <form action="/inventaris" method="POST" enctype="multipart/form-data">
 
                 @csrf
 
@@ -84,13 +84,54 @@
                 <div class="mb-3">
 
                     <label class="form-label fw-bold">
-                        Lokasi
+                        Lokasi Ruangan
                     </label>
 
-                    <input type="text"
-                           name="lokasi"
-                           value="{{ old('lokasi') }}"
+                    <select name="ruangan_id" class="form-select">
+
+                        <option value="">
+                            -- Pilih Ruangan --
+                        </option>
+
+                        @foreach($ruangans as $ruangan)
+
+                            <option value="{{ $ruangan->id }}"
+                                {{ old('ruangan_id') == $ruangan->id ? 'selected' : '' }}>
+
+                                {{ $ruangan->nama_ruangan }}
+                                -
+                                {{ $ruangan->gedung }}
+
+                            </option>
+
+                        @endforeach
+
+                    </select>
+
+                    @error('ruangan_id')
+                        <div class="text-danger small">
+                            {{ $message }}
+                        </div>
+                    @enderror
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-bold">
+                        Foto Fisik Aset
+                    </label>
+
+                    <input type="file"
+                           name="foto_aset"
+                           accept="image/*"
                            class="form-control">
+
+                    @error('foto_aset')
+                        <div class="text-danger small">
+                            {{ $message }}
+                        </div>
+                    @enderror
 
                 </div>
 

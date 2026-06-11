@@ -27,9 +27,13 @@
 
     <div class="d-flex justify-content mb-3">
 
-        <a href="/inventaris/create" class="btn btn-primary">
-            Tambah Aset
-        </a>
+        @if(auth()->user()->role == 'admin')
+
+            <a href="/inventaris/create" class="btn btn-primary">
+                Tambah Aset
+            </a>
+
+        @endif
 
     </div>
 
@@ -41,9 +45,13 @@
             <th>Nama Barang</th>
             <th>Kategori</th>
             <th>Lokasi Ruangan</th>
+            <th>Foto Aset</th>
             <th>Tanggal Diterima</th>
             <th>Kondisi</th>
-            <th>Aksi</th>
+
+            @if(auth()->user()->role == 'admin')
+                <th>Aksi</th>
+            @endif
 
         </tr>
 
@@ -57,11 +65,33 @@
 
             <td>{{ $inventaris->kategori }}</td>
 
-            <td>{{ $inventaris->lokasi }}</td>
+            <td>
+                {{ $inventaris->ruangan->nama_ruangan ?? 'Belum ada Ruangan' }}
+            </td>
+
+            <td>
+
+                @if($inventaris->foto_aset)
+
+                    <img src="{{ asset('storage/' . $inventaris->foto_aset) }}"
+                         width="80"
+                         alt="Foto Aset">
+
+                @else
+
+                    <span class="text-muted">
+                        Tidak ada foto
+                    </span>
+
+                @endif
+
+            </td>
 
             <td>{{ $inventaris->tanggal_diterima }}</td>
 
             <td>{{ $inventaris->kondisi }}</td>
+
+            @if(auth()->user()->role == 'admin')
 
             <td>
 
@@ -87,6 +117,8 @@
 
             </td>
 
+            @endif
+
         </tr>
 
         @endforeach
@@ -96,4 +128,5 @@
 </div>
 
 </body>
+
 </html>

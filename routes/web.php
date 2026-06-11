@@ -20,4 +20,17 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+Route::middleware('auth')->group(function () { 
+    Route::get('/inventaris', [InventarisController::class, 'index']); 
+});
+
+Route::middleware(['auth', 'admin']) -> group(function () {
+    Route::get('/inventaris/create', [InventarisController::class, 'create']);
+    Route::post('/inventaris', [InventarisController::class, 'store']);
+    Route::get('/inventaris/{id}/edit', [InventarisController::class, 'edit']);
+    Route::put('/inventaris/{id}', [InventarisController::class, 'update']);
+    Route::delete('/inventaris/{id}', [InventarisController::class, 'destroy']);
+});
+
+
 require __DIR__.'/auth.php';

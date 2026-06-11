@@ -7,13 +7,20 @@ use Illuminate\Database\Eloquent\Model;
 
 class Inventaris extends Model
 {
+    public function ruangan()
+{
+    return $this->belongsTo(Ruangan::class);
+}
     use HasFactory;
     protected $fillable = [
         'kode_aset',
         'nama_barang',
         'kategori',
-        'lokasi',
+        'ruangan_id',
         'tanggal_diterima',
-        'kondisi'
+        'kondisi',
+        'foto_aset'
     ];
+
+    
 }

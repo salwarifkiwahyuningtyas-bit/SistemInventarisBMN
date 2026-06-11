@@ -4,13 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Models\Inventaris;
 use Illuminate\Http\Request;
+use App\Models\Ruangan;
 
 class InventarisController extends Controller
 {
     // Menampilkan semua data inventaris
     public function index()
     {
-        $inventaris = Inventaris::all();
+        $inventaris = Inventaris::with('ruangan')->get();
 
         return view('inventaris', [
             'dataInventaris' => $inventaris
@@ -20,7 +21,11 @@ class InventarisController extends Controller
     // Menampilkan form tambah data
     public function create()
     {
-        return view('tambah_inventaris');
+        $ruangans = Ruangan::all();
+
+        return view('tambah_inventaris', [
+            'ruangans' => $ruangans
+        ]);
     }
 
     // Menyimpan data
@@ -34,12 +39,21 @@ class InventarisController extends Controller
 
             'kategori' => 'required',
 
-            'lokasi' => 'required',
+            'ruangan_id' => 'required',
 
             'tanggal_diterima' => 'required|date',
 
-            'kondisi' => 'required'
+            'kondisi' => 'required',
+
+            'foto_aset' => 'nullable|image|mimes:jpg,jpeg,png|max:2048'
         ]);
+
+        if ($request->hasFile('foto_aset')) {
+
+            $validatedData['foto_aset'] =
+                $request->file('foto_aset')
+                        ->store('foto_aset', 'public');
+        }
 
         Inventaris::create($validatedData);
 
@@ -52,8 +66,11 @@ class InventarisController extends Controller
     {
         $inventaris = Inventaris::findOrFail($id);
 
+        $ruangans = Ruangan::all();
+
         return view('edit_inventaris', [
-            'inventaris' => $inventaris
+            'inventaris' => $inventaris,
+            'ruangans' => $ruangans
         ]);
     }
 
@@ -70,12 +87,21 @@ class InventarisController extends Controller
 
             'kategori' => 'required',
 
-            'lokasi' => 'required',
+            'ruangan_id' => 'required',
 
             'tanggal_diterima' => 'required|date',
 
-            'kondisi' => 'required'
+            'kondisi' => 'required',
+
+            'foto_aset' => 'nullable|image|mimes:jpg,jpeg,png|max:2048'
         ]);
+
+        if ($request->hasFile('foto_aset')) {
+
+            $validatedData['foto_aset'] =
+                $request->file('foto_aset')
+                        ->store('foto_aset', 'public');
+        }
 
         $inventaris->update($validatedData);
 

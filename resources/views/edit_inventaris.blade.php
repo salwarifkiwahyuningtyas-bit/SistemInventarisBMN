@@ -26,7 +26,8 @@
         <div class="card-body">
 
             <form action="/inventaris/{{ $inventaris->id }}"
-                  method="POST">
+                  method="POST"
+                  enctype="multipart/form-data">
 
                 @csrf
                 @method('PUT')
@@ -87,13 +88,42 @@
                 <div class="mb-3">
 
                     <label class="form-label fw-bold">
-                        Lokasi
+                        Lokasi Ruangan
                     </label>
 
-                    <input type="text"
-                           name="lokasi"
-                           value="{{ old('lokasi', $inventaris->lokasi) }}"
+                    <select name="ruangan_id" class="form-select">
+
+                        @foreach($ruangans as $ruangan)
+
+                            <option value="{{ $ruangan->id }}"
+                                {{ old('ruangan_id', $inventaris->ruangan_id) == $ruangan->id ? 'selected' : '' }}>
+
+                                {{ $ruangan->nama_ruangan }} - {{ $ruangan->gedung }}
+
+                            </option>
+
+                        @endforeach
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-bold">
+                        Foto Aset
+                    </label>
+
+                    <input type="file"
+                           name="foto_aset"
                            class="form-control">
+
+                    @if($inventaris->foto_aset)
+                        <div class="mt-2">
+                            <img src="{{ asset('storage/' . $inventaris->foto_aset) }}"
+                                 width="100">
+                        </div>
+                    @endif
 
                 </div>
 
